@@ -15,7 +15,7 @@ export const register: RequestHandler = async (req, res) => {
 
 export const login: RequestHandler = async (req, res) => {
     const { email, password } = req.body;
-    const user = await UserService.fetchUserByEmail(email);
+    const user = await UserService.fetchUserByEmail(email, true);
 
     if (!user) return res.status(401).json({ error: "User Doesn't exist" });
     if (!compareHash(password, user.passwordHash))

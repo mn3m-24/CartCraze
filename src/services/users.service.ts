@@ -7,8 +7,10 @@ export default class UserService {
         return User.create({ email, passwordHash: hashInput(password) });
     }
 
-    static async fetchUserByEmail(email: string) {
-        return User.findOne({ email }).lean();
+    static async fetchUserByEmail(email: string, selectPassHash: boolean = false) {
+      const user = User.findOne({ email });
+      if (selectPassHash) user.select("+passwordHash");
+      return user.lean();
     }
 
     static async fetchUserById(id: string) {
