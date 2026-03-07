@@ -3,10 +3,12 @@ import cookieParser from "cookie-parser";
 import indexRouter from "./routes/index.route.ts";
 import { pinoHttp } from "pino-http";
 import logger from "./utils/logger.ts";
+import rateLimiter from "./middlewares/rate-limiter.middleware.js";
 
 const app: express.Express = express();
 
 // middleware
+// app.use(rateLimiter) // rate limiting (commenting it for development)
 app.use(pinoHttp({logger}))
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

@@ -17,6 +17,8 @@ const envSchema = z
     JWT_REFRESH_EXPIRES_IN: z.coerce.number().int().default(604800), // 7d in seconds
 
     CORS_ORIGIN: z.url().default("http://localhost:3000"),
+    RATE_LIMIT_USER_RPS: z.coerce.number().int().default(100), // number of requests per window
+    RATE_LIMIT_USER_WINDOW: z.coerce.number().int().default(900), // time window in seconds
     LOG_LEVEL: z
       .enum(["fatal", "error", "warn", "info", "debug", "trace"])
       .default("info"),
