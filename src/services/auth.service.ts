@@ -1,4 +1,4 @@
-import config from "../config/config.ts";
+import env from "../config/env.js";
 import { randomUUID } from "node:crypto";
 import RefreshToken from "../models/refreshToken.model.ts";
 import type { IRfreshToken } from "../types/refreshTokens.types.ts";
@@ -30,7 +30,7 @@ export default class AuthService {
             userId: new Types.ObjectId(userId),
             jti: payload.jti,
             familyId,
-            expiresAt: Date.now() + config.refreshTTL * 1000,
+            expiresAt: Date.now() + env.JWT_REFRESH_EXPIRES_IN * 1000,
         });
 
         // revoke token and add the replacedBy field (if the toBeReplaced field exists)

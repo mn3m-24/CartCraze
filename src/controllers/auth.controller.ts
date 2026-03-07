@@ -1,4 +1,4 @@
-import config from "../config/config.ts";
+import env from "../config/env.js";
 import type { RequestHandler } from "express";
 import type { RefreshPayload } from "../types/auth.types.ts";
 import { verifyRefreshToken } from "../utils/jwt.utils.ts";
@@ -27,7 +27,7 @@ export const login: RequestHandler = async (req, res) => {
     ); // access token generation
     const refresh = await AuthService.createRefreshToken(user._id.toString()); // refresh token generation
 
-    res.cookie("refreshToken", refresh, config.refreshOptions); // send refresh token in a cookie
+    res.cookie("refreshToken", refresh, env.REFRESH_OPTIONS); // send refresh token in a cookie
     return res.json({ access }); // send access token in res body
 };
 
@@ -84,7 +84,7 @@ export const refresh: RequestHandler = async (req, res) => {
     );
 
     // send new refresh token in a cookie
-    res.cookie("refreshToken", newRefresh, config.refreshOptions);
+    res.cookie("refreshToken", newRefresh, env.REFRESH_OPTIONS);
 
     return res.json({ newAccess }); // send new access token in res body
 };
