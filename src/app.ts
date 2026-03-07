@@ -1,10 +1,13 @@
 import express from "express";
 import cookieParser from "cookie-parser";
 import indexRouter from "./routes/index.route.ts";
+import { pinoHttp } from "pino-http";
+import logger from "./utils/logger.ts";
 
 const app: express.Express = express();
 
 // middleware
+app.use(pinoHttp({logger}))
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());

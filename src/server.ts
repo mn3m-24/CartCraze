@@ -1,11 +1,13 @@
 import connectToDb from "./config/db.ts";
-import config from "./config/config.ts";
+import env from "./config/env.js";
+import logger from "./utils/logger.ts";
 import app from "./app.ts";
 
 async function startServer() {
-    await connectToDb(config.mongoUri);
-    app.listen(config.port, () =>
-        console.log(`Listening on port ${config.port}...`),
+    await connectToDb(env.DATABASE_URL);
+    const port = env.PORT
+    app.listen(port, () =>
+        logger.info(`Listening on port ${port}...`),
     );
 }
 
