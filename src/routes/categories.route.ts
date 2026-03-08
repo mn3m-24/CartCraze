@@ -1,5 +1,5 @@
 import { Router } from "express";
-import isAuthenticated from "../middlewares/isAuthenticated.ts";
+import authenticate from "../middlewares/authenticate.middleware.js";
 import {
     getAllCategories,
     createCategory,
@@ -8,18 +8,18 @@ import {
     deleteCategory,
     getCategoryProducts,
 } from "../controllers/categories.controller.ts";
-import validate from "../middlewares/validateSchema.ts";
-import authorizeRole from "../middlewares/authorizeRole.ts";
+import validate from "../middlewares/validate.middleware.js";
+import authorize from "../middlewares/authorize.middleware.js";
 import isObjectId from "../middlewares/isObjectId.ts";
 import { categoryBodySchema } from "../validation/categories.schema.ts";
 
-const categoriesRouter: Router = Router().use(isAuthenticated);
+const categoriesRouter: Router = Router().use(authenticate);
 
 categoriesRouter
     .route("/")
     .get(getAllCategories)
     .post(
-        authorizeRole("admin"),
+        authorize("admin"),
         validate(categoryBodySchema, "body"),
         createCategory,
     );
@@ -28,7 +28,7 @@ categoriesRouter
     .route("/:id")
     .all(isObjectId())
     .get(getCategory)
-    .all(authorizeRole("admin"))
+    .all(authorize("admin"))
     .put(validate(categoryBodySchema.partial(), "body"), updateCategory)
     .delete(deleteCategory);
 

@@ -1,8 +1,8 @@
 import { Router } from "express";
-import isAuthenticated from "../middlewares/isAuthenticated.ts";
-import authorizeRoles from "../middlewares/authorizeRole.ts";
+import authenticate from "../middlewares/authenticate.middleware.js";
+import authorize from "../middlewares/authorize.middleware.ts";
 import isObjectId from "../middlewares/isObjectId.ts";
-import validate from "../middlewares/validateSchema.ts";
+import validate from "../middlewares/validate.middleware.js";
 import { userSchema } from "../validation/users.schema.ts";
 import {
     getUsers,
@@ -11,9 +11,9 @@ import {
     deleteUser,
 } from "../controllers/users.controller.ts";
 
-const usersRouter: Router = Router().use(isAuthenticated);
+const usersRouter: Router = Router().use(authenticate);
 
-usersRouter.get("/", authorizeRoles("admin"), getUsers);
+usersRouter.get("/", authorize("admin"), getUsers);
 
 usersRouter
     .route("/me")
@@ -23,7 +23,7 @@ usersRouter
 
 usersRouter
     .route("/:id")
-    .all(isObjectId(), authorizeRoles("admin"))
+    .all(isObjectId(), authorize("admin"))
     .get(getUser)
     .delete(deleteUser);
 

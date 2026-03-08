@@ -1,8 +1,8 @@
 import { Router } from "express";
-import isAuthenticated from "../middlewares/isAuthenticated.ts";
-import authorizeRole from "../middlewares/authorizeRole.ts";
+import authenticate from "../middlewares/authenticate.middleware.js";
+import authorize from "../middlewares/authorize.middleware.js";
 import isObjectId from "../middlewares/isObjectId.ts";
-import validate from "../middlewares/validateSchema.ts";
+import validate from "../middlewares/validate.middleware.js";
 import {
     cancelOrder,
     getAllOrders,
@@ -16,11 +16,11 @@ import {
     orderUpdateStatusSchema,
 } from "../validation/orders.schema.ts";
 
-const ordersRouter: Router = Router().use(isAuthenticated);
+const ordersRouter: Router = Router().use(authenticate);
 
 ordersRouter
     .route("/")
-    .get(authorizeRole("admin"), getAllOrders)
+    .get(authorize("admin"), getAllOrders)
     .post(validate(orderSchema, "body"), postOrder);
 
 ordersRouter.get("/me", getMyOrders);
@@ -30,7 +30,7 @@ ordersRouter.route("/:id").all(isObjectId()).get(getOrder).patch(cancelOrder);
 ordersRouter.patch(
     "/:id/status",
     isObjectId(),
-    authorizeRole("admin"),
+    authorize("admin"),
     validate(orderUpdateStatusSchema, "body"),
     updateOrderStatus,
 );
