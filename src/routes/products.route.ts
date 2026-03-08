@@ -13,13 +13,13 @@ import {
     deleteOneProduct,
 } from "../controllers/products.controller.ts";
 
-const productsRouter: Router = Router().use(authenticate);
+const productsRouter: Router = Router();
 
 productsRouter
     .route("/")
     .get(validate(featuresSchema, "query"), getProducts)
+    .all(authenticate, authorize("admin"))
     .post(
-        authorize("admin"),
         validate(productSchema, "body"),
         postOneProduct,
     );
@@ -28,11 +28,11 @@ productsRouter
     .route("/:id")
     .all(isObjectId())
     .get(getOneProduct)
+    .all(authenticate, authorize("admin"))
     .patch(
-        authorize("admin"),
         validate(productSchema.partial(), "body"),
         patchOneProduct,
     )
-    .delete(authorize("admin"), deleteOneProduct);
+    .delete(deleteOneProduct);
 
 export default productsRouter;
