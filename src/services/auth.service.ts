@@ -8,8 +8,8 @@ import {
     generateRefreshTokenPayload,
     signAccessToken,
     signRefreshToken,
-} from "../utils/jwt.utils.ts";
-import { hashInput } from "../utils/hash.utils.ts";
+} from "../utils/jwt.ts";
+import { hashInput } from "../utils/hash.ts";
 
 export default class AuthService {
     static async createAccessToken(sub: string, role: UserRole) {

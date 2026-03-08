@@ -1,8 +1,8 @@
 import env from "../config/env.js";
 import type { RequestHandler } from "express";
 import type { RefreshPayload } from "../types/auth.types.ts";
-import { verifyRefreshToken } from "../utils/jwt.utils.ts";
-import { compareHash } from "../utils/hash.utils.ts";
+import { verifyRefreshToken } from "../utils/jwt.ts";
+import { compareHash } from "../utils/hash.ts";
 import UserService from "../services/users.service.ts";
 import AuthService from "../services/auth.service.ts";
 

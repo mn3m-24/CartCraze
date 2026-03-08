@@ -1,5 +1,5 @@
 import User from "../models/user.model.ts";
-import { hashInput } from "../utils/hash.utils.ts";
+import { hashInput } from "../utils/hash.ts";
 import { Types } from "mongoose";
 
 export default class UserService {
