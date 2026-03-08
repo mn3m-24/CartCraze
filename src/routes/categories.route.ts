@@ -13,13 +13,13 @@ import authorize from "../middlewares/authorize.middleware.js";
 import isObjectId from "../middlewares/isObjectId.ts";
 import { categoryBodySchema } from "../validation/categories.schema.ts";
 
-const categoriesRouter: Router = Router().use(authenticate);
+const categoriesRouter: Router = Router();
 
 categoriesRouter
     .route("/")
     .get(getAllCategories)
+    .all(authenticate, authorize("admin"))
     .post(
-        authorize("admin"),
         validate(categoryBodySchema, "body"),
         createCategory,
     );
@@ -28,7 +28,7 @@ categoriesRouter
     .route("/:id")
     .all(isObjectId())
     .get(getCategory)
-    .all(authorize("admin"))
+    .all(authenticate, authorize("admin"))
     .put(validate(categoryBodySchema.partial(), "body"), updateCategory)
     .delete(deleteCategory);
 
