@@ -25,7 +25,11 @@ ordersRouter
 
 ordersRouter.get("/me", getMyOrders);
 
-ordersRouter.route("/:id").all(isObjectId()).get(getOrder).patch(cancelOrder);
+ordersRouter
+    .route("/:id")
+    .all(isObjectId(), authorize("admin"))
+    .get(getOrder)
+    .patch(cancelOrder);
 
 ordersRouter.patch(
     "/:id/status",
