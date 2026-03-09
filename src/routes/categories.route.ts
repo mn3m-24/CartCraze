@@ -8,10 +8,7 @@ import {
     deleteCategory,
     getCategoryProducts,
 } from "../controllers/categories.controller.ts";
-import validate from "../middlewares/validate.middleware.js";
 import authorize from "../middlewares/authorize.middleware.js";
-import isObjectId from "../middlewares/isObjectId.ts";
-import { categoryBodySchema } from "../validation/categories.schema.ts";
 
 const categoriesRouter: Router = Router();
 
@@ -19,19 +16,15 @@ categoriesRouter
     .route("/")
     .get(getAllCategories)
     .all(authenticate, authorize("admin"))
-    .post(
-        validate(categoryBodySchema, "body"),
-        createCategory,
-    );
+    .post(createCategory);
 
 categoriesRouter
     .route("/:id")
-    .all(isObjectId())
     .get(getCategory)
     .all(authenticate, authorize("admin"))
-    .put(validate(categoryBodySchema.partial(), "body"), updateCategory)
+    .put(updateCategory)
     .delete(deleteCategory);
 
-categoriesRouter.get("/:id/products", isObjectId(), getCategoryProducts);
+categoriesRouter.get("/:id/products", getCategoryProducts);
 
 export default categoriesRouter;
