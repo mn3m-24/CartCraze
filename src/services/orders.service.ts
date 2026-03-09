@@ -75,11 +75,13 @@ export default class OrderService {
         return order;
     }
 
-    static async cancelOrder(orderId: string, userId: string) {
-        const order = await Order.findOne({
+    static async cancelOrder(orderId: string, userId: string | null) {
+        const query: { _id: Types.ObjectId; userId?: Types.ObjectId } = {
             _id: new Types.ObjectId(orderId),
-            userId,
-        });
+        };
+        if (userId) query.userId = new Types.ObjectId(userId);
+
+        const order = await Order.findOne(query);
         if (!order) throw new Error("Order not found or unauthorized");
         if (this.NON_CANCELLABLE_STATUSES.includes(order.status))
             throw new Error("Order can't be cancelled");
