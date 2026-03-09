@@ -7,5 +7,5 @@ export const addItemSchema = z.strictObject({
 });
 
 export const updateItemQuantitySchema = z.strictObject({
-    quantity: z.number().min(0, "Quantity Can't be zero or negative"),
+    quantity: z.coerce.number().int().min(0, "Quantity Can't be zero or negative"),
 });
