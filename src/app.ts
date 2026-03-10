@@ -3,7 +3,6 @@ import cookieParser from "cookie-parser";
 import { pinoHttp } from "pino-http";
 import logger from "./utils/logger.ts";
 import indexRouter from "./routes/index.route.ts";
-import rateLimiter from "./middlewares/rate-limiter.middleware.js";
 import requestIdHandler from "./middlewares/request-id.middleware.ts";
 import notFoundHandler from "./middlewares/not-found.middleware.ts";
 import globalErrorHandler from "./middlewares/global-error.middleware.ts";
