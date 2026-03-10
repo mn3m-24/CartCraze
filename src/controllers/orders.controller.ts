@@ -4,12 +4,13 @@ import OrderService from "../services/orders.service.ts";
 import { ResponseBuilder } from "../utils/response.ts";
 import { orderSchema } from "../validation/orders.schema.ts";
 import { featuresSchema } from "../validation/features.schema.ts";
+import { Role } from "../validation/auth.schema.ts";
 
 const idParamSchema = z.object({ id: z.string() });
 
 export async function getOrder(req: Request, res: Response) {
     const { id } = idParamSchema.parse(req.params);
-    const userId = req.user.role === "admin" ? null : req.user.sub;
+    const userId = req.user.role === Role.ADMIN ? null : req.user.sub;
     const order = await OrderService.getOrderById(id, userId);
     return ResponseBuilder.ok(res, order);
 }
@@ -28,7 +29,7 @@ export async function postOrder(req: Request, res: Response) {
 
 export async function cancelOrder(req: Request, res: Response) {
     const { id } = idParamSchema.parse(req.params);
-    const userId = req.user.role === "admin" ? null : req.user.sub;
+    const userId = req.user.role === Role.ADMIN ? null : req.user.sub;
     const order = await OrderService.cancelOrder(id, userId);
     return ResponseBuilder.ok(res, order);
 }

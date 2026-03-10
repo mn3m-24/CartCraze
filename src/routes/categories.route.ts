@@ -9,19 +9,20 @@ import {
     getCategoryProducts,
 } from "../controllers/categories.controller.ts";
 import authorize from "../middlewares/authorize.middleware.js";
+import { Role } from "../validation/auth.schema.ts";
 
 const categoriesRouter: Router = Router();
 
 categoriesRouter
     .route("/")
     .get(getAllCategories)
-    .all(authenticate, authorize("admin"))
+    .all(authenticate, authorize(Role.ADMIN))
     .post(createCategory);
 
 categoriesRouter
     .route("/:id")
     .get(getCategory)
-    .all(authenticate, authorize("admin"))
+    .all(authenticate, authorize(Role.ADMIN))
     .put(updateCategory)
     .delete(deleteCategory);
 

@@ -1,8 +1,13 @@
 import { z } from "zod";
 
+export enum Role {
+  ADMIN="admin",
+  CUSTOMER="customer"
+}
+
 export const accessPayloadSchema = z.looseObject({
     sub: z.string(),
-    role: z.enum(["admin", "customer"]),
+    role: z.enum(Role),
 });
 
 export const refreshPayloadSchema = z.looseObject({

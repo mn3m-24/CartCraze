@@ -2,7 +2,7 @@ import env from "../config/env.js";
 import { randomUUID } from "node:crypto";
 import RefreshToken from "../models/refreshToken.model.ts";
 import type { IRfreshToken } from "../types/refreshTokens.types.ts";
-import type { UserRole } from "../types/auth.types.ts";
+import { Role } from "../validation/auth.schema.ts";
 import { Types } from "mongoose";
 import {
     generateRefreshTokenPayload,
@@ -12,7 +12,7 @@ import {
 import { hashInput } from "../utils/hash.ts";
 
 export default class AuthService {
-    static async createAccessToken(sub: string, role: UserRole) {
+    static async createAccessToken(sub: string, role: Role) {
         return await signAccessToken({ sub, role });
     }
 

@@ -1,5 +1,6 @@
 import { Schema, model } from "mongoose";
 import type { IUser } from "../types/users.types.ts";
+import { Role } from "../validation/auth.schema.ts";
 
 const userSchema = new Schema<IUser>(
     {
@@ -7,8 +8,8 @@ const userSchema = new Schema<IUser>(
         passwordHash: { type: String, required: true, select: false },
         role: {
             type: String,
-            enum: ["customer", "admin"],
-            default: "customer",
+            enum: [Role.CUSTOMER, Role.ADMIN],
+            default: Role.CUSTOMER,
         },
     },
     { timestamps: true },

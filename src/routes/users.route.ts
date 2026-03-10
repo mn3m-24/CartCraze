@@ -7,10 +7,11 @@ import {
     patchUser,
     deleteUser,
 } from "../controllers/users.controller.ts";
+import { Role } from "../validation/auth.schema.ts";
 
 const usersRouter: Router = Router().use(authenticate);
 
-usersRouter.get("/", authorize("admin"), getUsers);
+usersRouter.get("/", authorize(Role.ADMIN), getUsers);
 
 usersRouter
     .route("/me")
@@ -20,7 +21,7 @@ usersRouter
 
 usersRouter
     .route("/:id")
-    .all(authorize("admin"))
+    .all(authorize(Role.ADMIN))
     .get(getUser)
     .delete(deleteUser);
 

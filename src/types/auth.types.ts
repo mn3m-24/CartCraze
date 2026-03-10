@@ -1,10 +1,9 @@
 import type { JWTPayload } from "jose";
-
-export type UserRole = "admin" | "customer";
+import { Role } from "../validation/auth.schema.ts";
 
 export interface AccessPayload extends JWTPayload {
     sub: string;
-    role: UserRole;
+    role: Role;
 }
 
 export interface RefreshPayload extends JWTPayload {
