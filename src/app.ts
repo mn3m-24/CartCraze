@@ -6,6 +6,7 @@ import indexRouter from "./routes/index.route.ts";
 import requestIdHandler from "./middlewares/request-id.middleware.ts";
 import notFoundHandler from "./middlewares/not-found.middleware.ts";
 import globalErrorHandler from "./middlewares/global-error.middleware.ts";
+import env from "./config/env.ts";
 
 const app: express.Express = express();
 
@@ -13,8 +14,8 @@ const app: express.Express = express();
 app.use(requestIdHandler); // requestId injection
 // app.use(rateLimiter) // rate limiting (commenting it for development)
 app.use(pinoHttp({ logger }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: env.BODY_LIMIT }));
+app.use(express.urlencoded({ limit: env.BODY_LIMIT, extended: true }));
 app.use(cookieParser());
 
 // routers
