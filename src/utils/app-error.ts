@@ -1,5 +1,5 @@
-import HttpStatus from "../constants/http-status.ts";
-import ErrorCode from "../constants/error-codes.ts";
+import HttpStatus from "../constants/http-status.js";
+import ErrorCode from "../constants/error-codes.js";
 
 export interface SerializedError {
   success: false;
@@ -126,11 +126,12 @@ export class InternalServerError extends AppError {
   }
 }
 
-export class DatabaseError extends AppError {
-  constructor(message: string = "Database operation failed") {
-    super(message, HttpStatus.INTERNAL_SERVER_ERROR, ErrorCode.DATABASE_ERROR);
+export class ServiceUnavailableError extends AppError {
+  constructor(message: string = "Service Unavailable") {
+    super(message, HttpStatus.SERVICE_UNAVAILABLE, ErrorCode.SERVICE_UNAVAILABLE);
   }
 }
+
 export class ExternalServiceError extends AppError {
   constructor(message: string = "External service Error") {
     super(message, HttpStatus.BAD_GATEWAY, ErrorCode.EXTERNAL_SERVICE_ERROR);

@@ -14,3 +14,17 @@ export default async function connectToDb(uri: string) {
     process.exit(1);
   }
 }
+
+export async function isDBHealthy(): Promise<boolean> {
+  try {
+    if (mongoose.connection.readyState !== 1) return false;
+
+    const result = await mongoose.connection.db?.admin().ping();
+    if (!result) return false;
+    return true;
+  }
+  catch (err: any) {
+    logger.error(`DB health check failed: ${err.message}`);
+    return false;
+  }
+}
