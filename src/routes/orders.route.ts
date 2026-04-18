@@ -8,8 +8,8 @@ import {
     getOrder,
     postOrder,
     updateOrderStatus,
-} from "../controllers/orders.controller.ts";
-import { Role } from "../validation/auth.schema.ts";
+} from "../controllers/orders.controller.js";
+import { Role } from "../validation/auth.schema.js";
 
 const ordersRouter: Router = Router().use(authenticate);
 

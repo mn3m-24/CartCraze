@@ -1,6 +1,6 @@
 import { Types, Document } from "mongoose";
-import type { IProduct } from "./products.types.ts";
-import type { IUser } from "./users.types.ts";
+import type { IProduct } from "./products.types.js";
+import type { IUser } from "./users.types.js";
 
 export interface ICartItem {
     productId: Types.ObjectId | IProduct;

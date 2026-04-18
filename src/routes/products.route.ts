@@ -7,8 +7,8 @@ import {
     postOneProduct,
     patchOneProduct,
     deleteOneProduct,
-} from "../controllers/products.controller.ts";
-import { Role } from "../validation/auth.schema.ts";
+} from "../controllers/products.controller.js";
+import { Role } from "../validation/auth.schema.js";
 
 const productsRouter: Router = Router();
 

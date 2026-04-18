@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
-import { verifyAccessToken } from "../utils/jwt.ts";
-import { UnauthorizedError } from "../utils/app-error.ts";
+import { verifyAccessToken } from "../utils/jwt.js";
+import { UnauthorizedError } from "../utils/app-error.js";
 
 export default async (req: Request, _res: Response, next: NextFunction) => {
   const authHeader = req.headers["authorization"];

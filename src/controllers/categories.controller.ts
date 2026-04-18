@@ -1,9 +1,9 @@
 import { z } from "zod";
-import categoriesService from "../services/categories.service.ts";
 import type { Request, Response } from "express";
-import { ResponseBuilder } from "../utils/response.ts";
-import { categoryBodySchema } from "../validation/categories.schema.ts";
-import { featuresSchema } from "../validation/features.schema.ts";
+import categoriesService from "../services/categories.service.js";
+import { ResponseBuilder } from "../utils/response.js";
+import { categoryBodySchema } from "../validation/categories.schema.js";
+import { featuresSchema } from "../validation/features.schema.js";
 
 const idParamSchema = z.object({ id: z.string() });
 

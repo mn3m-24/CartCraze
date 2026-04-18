@@ -1,5 +1,5 @@
 import { Types, Document } from "mongoose";
-import { Role } from "../validation/auth.schema.ts";
+import { Role } from "../validation/auth.schema.js";
 
 export interface IUser extends Document {
     _id: Types.ObjectId;

@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import type { IOrder, IOrderItem } from "../types/orders.types.ts";
+import type { IOrder, IOrderItem } from "../types/orders.types.js";
 
 const orderItemSchema = new Schema<IOrderItem>(
     {

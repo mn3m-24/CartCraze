@@ -1,5 +1,5 @@
 import type { Response } from "express";
-import HttpStatus from "../constants/http-status.ts";
+import HttpStatus from "../constants/http-status.js";
 
 export interface ResponseMeta {
   requestId?: string;

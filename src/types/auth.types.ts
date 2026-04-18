@@ -1,5 +1,5 @@
 import type { JWTPayload } from "jose";
-import { Role } from "../validation/auth.schema.ts";
+import { Role } from "../validation/auth.schema.js";
 
 export interface AccessPayload extends JWTPayload {
     sub: string;

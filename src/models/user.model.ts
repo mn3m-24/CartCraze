@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
-import type { IUser } from "../types/users.types.ts";
-import { Role } from "../validation/auth.schema.ts";
+import type { IUser } from "../types/users.types.js";
+import { Role } from "../validation/auth.schema.js";
 
 const userSchema = new Schema<IUser>(
     {

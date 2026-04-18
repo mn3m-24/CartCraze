@@ -1,13 +1,13 @@
 import env from "../config/env.js";
 import type { RequestHandler } from "express";
-import type { RefreshPayload } from "../types/auth.types.ts";
-import { verifyRefreshToken } from "../utils/jwt.ts";
-import { compareHash } from "../utils/hash.ts";
-import UserService from "../services/users.service.ts";
-import AuthService from "../services/auth.service.ts";
-import { ResponseBuilder } from "../utils/response.ts";
-import { UnauthorizedError } from "../utils/app-error.ts";
-import { userSchema } from "../validation/users.schema.ts";
+import type { RefreshPayload } from "../types/auth.types.js";
+import { verifyRefreshToken } from "../utils/jwt.js";
+import { compareHash } from "../utils/hash.js";
+import UserService from "../services/users.service.js";
+import AuthService from "../services/auth.service.js";
+import { ResponseBuilder } from "../utils/response.js";
+import { UnauthorizedError } from "../utils/app-error.js";
+import { userSchema } from "../validation/users.schema.js";
 
 export const register: RequestHandler = async (req, res) => {
     const { email, password } = userSchema.parse(req.body);

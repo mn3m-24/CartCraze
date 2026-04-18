@@ -1,15 +1,15 @@
 import env from "../config/env.js";
 import { randomUUID } from "node:crypto";
-import RefreshToken from "../models/refreshToken.model.ts";
-import type { IRfreshToken } from "../types/refreshTokens.types.ts";
-import { Role } from "../validation/auth.schema.ts";
+import RefreshToken from "../models/refreshToken.model.js";
+import type { IRfreshToken } from "../types/refreshTokens.types.js";
+import { Role } from "../validation/auth.schema.js";
 import { Types } from "mongoose";
 import {
     generateRefreshTokenPayload,
     signAccessToken,
     signRefreshToken,
-} from "../utils/jwt.ts";
-import { hashInput } from "../utils/hash.ts";
+} from "../utils/jwt.js";
+import { hashInput } from "../utils/hash.js";
 
 export default class AuthService {
     static async createAccessToken(sub: string, role: Role) {

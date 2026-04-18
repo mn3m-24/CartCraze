@@ -6,8 +6,8 @@ import {
     getUser,
     patchUser,
     deleteUser,
-} from "../controllers/users.controller.ts";
-import { Role } from "../validation/auth.schema.ts";
+} from "../controllers/users.controller.js";
+import { Role } from "../validation/auth.schema.js";
 
 const usersRouter: Router = Router().use(authenticate);
 

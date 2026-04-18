@@ -1,8 +1,8 @@
 import type { RequestHandler } from "express";
 import { z } from "zod";
-import UserService from "../services/users.service.ts";
-import { ResponseBuilder } from "../utils/response.ts";
-import { userSchema } from "../validation/users.schema.ts";
+import UserService from "../services/users.service.js";
+import { ResponseBuilder } from "../utils/response.js";
+import { userSchema } from "../validation/users.schema.js";
 
 const idParamSchema = z.object({ id: z.string() });
 

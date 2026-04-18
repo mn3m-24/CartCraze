@@ -5,7 +5,7 @@ import {
     addItem,
     removeItem,
     updateItemQuantity,
-} from "../controllers/carts.controller.ts";
+} from "../controllers/carts.controller.js";
 import authenticate from "../middlewares/authenticate.middleware.js";
 
 const cartsRouter: Router = Router().use(authenticate);

@@ -7,9 +7,9 @@ import {
     updateCategory,
     deleteCategory,
     getCategoryProducts,
-} from "../controllers/categories.controller.ts";
+} from "../controllers/categories.controller.js";
 import authorize from "../middlewares/authorize.middleware.js";
-import { Role } from "../validation/auth.schema.ts";
+import { Role } from "../validation/auth.schema.js";
 
 const categoriesRouter: Router = Router();
 

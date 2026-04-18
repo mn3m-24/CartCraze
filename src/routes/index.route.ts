@@ -1,11 +1,11 @@
 import { Router } from "express";
-import authRouter from "./auth.route.ts";
-import productsRouter from "./products.route.ts";
-import usersRouter from "./users.route.ts";
-import cartsRouter from "./carts.route.ts";
-import categoriesRouter from "./categories.route.ts";
-import ordersRouter from "./orders.route.ts";
-import getHealth from "../controllers/health.controller.ts";
+import authRouter from "./auth.route.js";
+import productsRouter from "./products.route.js";
+import usersRouter from "./users.route.js";
+import cartsRouter from "./carts.route.js";
+import categoriesRouter from "./categories.route.js";
+import ordersRouter from "./orders.route.js";
+import getHealth from "../controllers/health.controller.js";
 
 const indexRouter: Router = Router();
 

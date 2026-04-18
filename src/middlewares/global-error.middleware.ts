@@ -1,9 +1,9 @@
 import { type ErrorRequestHandler } from "express";
-import env from "../config/env.ts";
-import { AppError, type SerializedError } from "../utils/app-error.ts";
-import logger from "../utils/logger.ts";
-import HttpStatus from "../constants/http-status.ts";
-import ErrorCode from "../constants/error-codes.ts";
+import env from "../config/env.js";
+import { AppError, type SerializedError } from "../utils/app-error.js";
+import logger from "../utils/logger.js";
+import HttpStatus from "../constants/http-status.js";
+import ErrorCode from "../constants/error-codes.js";
 
 const IS_PRODUCTION = env.NODE_ENV === "production";
 

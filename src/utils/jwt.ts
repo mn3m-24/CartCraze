@@ -1,10 +1,10 @@
 import env from "../config/env.js";
-import type { AccessPayload, RefreshPayload } from "../types/auth.types.ts";
+import type { AccessPayload, RefreshPayload } from "../types/auth.types.js";
 import { SignJWT, jwtVerify } from "jose";
 import {
   accessPayloadSchema,
   refreshPayloadSchema,
-} from "../validation/auth.schema.ts";
+} from "../validation/auth.schema.js";
 import { randomUUID } from "node:crypto";
 
 // convert string secrets tot Uint8Array for jose

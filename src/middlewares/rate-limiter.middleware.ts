@@ -1,5 +1,5 @@
 import { rateLimit } from "express-rate-limit";
-import env from "../config/env.ts";
+import env from "../config/env.js";
 
 export default rateLimit({
   windowMs: env.RATE_LIMIT_USER_WINDOW * 1000,

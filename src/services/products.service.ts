@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
-import Product from "../models/product.model.ts";
-import APIFeatures from "./features.service.ts";
-import type { IProduct } from "../types/products.types.ts";
+import Product from "../models/product.model.js";
+import APIFeatures from "./features.service.js";
+import type { IProduct } from "../types/products.types.js";
 
 export default class ProductService {
     static async fetchProducts(queryStr: Record<string, any>) {

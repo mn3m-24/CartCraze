@@ -1,7 +1,7 @@
-import Category from "../models/category.model.ts";
-import type { ICategory } from "../types/categories.types.ts";
-import APIFeatures from "./features.service.ts";
-import Product from "../models/product.model.ts";
+import Category from "../models/category.model.js";
+import type { ICategory } from "../types/categories.types.js";
+import APIFeatures from "./features.service.js";
+import Product from "../models/product.model.js";
 import { Types } from "mongoose";
 
 export default class categoriesService {

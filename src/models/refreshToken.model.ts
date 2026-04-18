@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import type { IRfreshToken } from "../types/refreshTokens.types.ts";
+import type { IRfreshToken } from "../types/refreshTokens.types.js";
 
 const refreshTokenSchema = new Schema<IRfreshToken>(
     {

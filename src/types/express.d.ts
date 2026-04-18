@@ -1,5 +1,5 @@
 import "express";
-import { Role } from "../validation/auth.schema.ts";
+import { Role } from "../validation/auth.schema.js";
 declare global {
     namespace Express {
         export interface Request {

@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import type { ICart, ICartItem } from "../types/carts.types.ts";
+import type { ICart, ICartItem } from "../types/carts.types.js";
 
 const cartItemSchema = new Schema<ICartItem>(
     {

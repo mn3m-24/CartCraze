@@ -1,5 +1,5 @@
-import Cart from "../models/cart.model.ts";
-import Product from "../models/product.model.ts";
+import Cart from "../models/cart.model.js";
+import Product from "../models/product.model.js";
 import { Types } from "mongoose";
 
 export default class CartService {

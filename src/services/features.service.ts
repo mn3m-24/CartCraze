@@ -1,6 +1,6 @@
 import { Query } from "mongoose";
 
-import type { APIQuery } from "../types/features.types.ts";
+import type { APIQuery } from "../types/features.types.js";
 
 export default class APIFeatures<T> {
     public query;

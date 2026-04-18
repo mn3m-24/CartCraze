@@ -1,10 +1,10 @@
 import { Types } from "mongoose";
-import Order from "../models/order.model.ts";
-import Product from "../models/product.model.ts";
-import CartService from "./carts.service.ts";
-import APIFeatures from "./features.service.ts";
-import type { IOrderItem, OrderStatus } from "../types/orders.types.ts";
-import type { IProduct } from "../types/products.types.ts";
+import Order from "../models/order.model.js";
+import Product from "../models/product.model.js";
+import CartService from "./carts.service.js";
+import APIFeatures from "./features.service.js";
+import type { IOrderItem, OrderStatus } from "../types/orders.types.js";
+import type { IProduct } from "../types/products.types.js";
 
 export default class OrderService {
     private static readonly VALID_STATUS_TRANSITIONS: Record<

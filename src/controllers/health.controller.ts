@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { isDBHealthy } from "../config/db.js";
-import { ServiceUnavailableError } from "../utils/app-error.ts";
-import { ResponseBuilder } from "../utils/response.ts";
+import { ServiceUnavailableError } from "../utils/app-error.js";
+import { ResponseBuilder } from "../utils/response.js";
 
 export default async function getHealth(_req: Request, res: Response) {
   const dbHealthy = await isDBHealthy();

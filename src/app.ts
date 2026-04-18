@@ -1,12 +1,12 @@
 import express from "express";
 import cookieParser from "cookie-parser";
 import { pinoHttp } from "pino-http";
-import logger from "./utils/logger.ts";
-import indexRouter from "./routes/index.route.ts";
-import requestIdHandler from "./middlewares/request-id.middleware.ts";
-import notFoundHandler from "./middlewares/not-found.middleware.ts";
-import globalErrorHandler from "./middlewares/global-error.middleware.ts";
-import env from "./config/env.ts";
+import logger from "./utils/logger.js";
+import indexRouter from "./routes/index.route.js";
+import requestIdHandler from "./middlewares/request-id.middleware.js";
+import notFoundHandler from "./middlewares/not-found.middleware.js";
+import globalErrorHandler from "./middlewares/global-error.middleware.js";
+import env from "./config/env.js";
 
 const app: express.Express = express();
 

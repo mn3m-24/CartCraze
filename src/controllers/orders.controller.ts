@@ -1,10 +1,10 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
-import OrderService from "../services/orders.service.ts";
-import { ResponseBuilder } from "../utils/response.ts";
-import { orderSchema } from "../validation/orders.schema.ts";
-import { featuresSchema } from "../validation/features.schema.ts";
-import { Role } from "../validation/auth.schema.ts";
+import OrderService from "../services/orders.service.js";
+import { ResponseBuilder } from "../utils/response.js";
+import { orderSchema } from "../validation/orders.schema.js";
+import { featuresSchema } from "../validation/features.schema.js";
+import { Role } from "../validation/auth.schema.js";
 
 const idParamSchema = z.object({ id: z.string() });
 

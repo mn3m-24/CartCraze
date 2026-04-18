@@ -1,8 +1,8 @@
 import type { RequestHandler } from "express";
 import { z } from "zod";
-import CartService from "../services/carts.service.ts";
-import { ResponseBuilder } from "../utils/response.ts";
-import { addItemSchema, updateItemQuantitySchema } from "../validation/carts.schema.ts";
+import CartService from "../services/carts.service.js";
+import { ResponseBuilder } from "../utils/response.js";
+import { addItemSchema, updateItemQuantitySchema } from "../validation/carts.schema.js";
 
 const productIdSchema = z.object({ productId: z.string() });
 

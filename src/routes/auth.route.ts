@@ -4,7 +4,7 @@ import {
     login,
     refresh,
     logout,
-} from "../controllers/auth.controller.ts";
+} from "../controllers/auth.controller.js";
 
 const authRouter: Router = Router();
 
