@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 
-const requestIdHandler: RequestHandler = (req, res, next) => {
+const requestId: RequestHandler = (req, res, next) => {
   const inbound = req.headers["x-request-id"];
   const requestId =
     typeof inbound === "string" && inbound.trim().length > 0
@@ -12,4 +12,4 @@ const requestIdHandler: RequestHandler = (req, res, next) => {
   return next();
 };
 
-export default requestIdHandler;
+export default requestId;
