@@ -7,6 +7,7 @@ import env from "./config/env.js";
 import logger from "./utils/logger.js";
 import indexRouter from "./routes/index.route.js";
 import requestId from "./middlewares/request-id.middleware.js";
+import rateLimiter from "./middlewares/rate-limiter.middleware.ts";
 import { notFoundHandler, globalErrorHandler } from "./middlewares/error.middleware.js";
 import { ApiResponse } from "./utils/response.ts";
 
@@ -16,7 +17,7 @@ app.use(helmet());
 app.use(cors());
 // middleware
 app.use(requestId); // requestId injection
-// app.use(rateLimiter) // rate limiting (commenting it for development)
+app.use(rateLimiter); // rate limiting (commenting it for development)
 app.use(pinoHttp({ logger }));
 app.use(express.json({ limit: env.BODY_LIMIT }));
 app.use(express.urlencoded({ limit: env.BODY_LIMIT, extended: true }));
