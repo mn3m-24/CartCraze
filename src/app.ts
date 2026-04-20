@@ -7,8 +7,8 @@ import env from "./config/env.js";
 import logger from "./utils/logger.js";
 import indexRouter from "./routes/index.route.js";
 import requestId from "./middlewares/request-id.middleware.js";
-import notFoundHandler from "./middlewares/not-found.middleware.js";
-import globalErrorHandler from "./middlewares/global-error.middleware.js";
+import { notFoundHandler, globalErrorHandler } from "./middlewares/error.middleware.js";
+import { ApiResponse } from "./utils/response.ts";
 
 const app: express.Express = express();
 // helmet security headers, cors response headers
@@ -21,6 +21,7 @@ app.use(pinoHttp({ logger }));
 app.use(express.json({ limit: env.BODY_LIMIT }));
 app.use(express.urlencoded({ limit: env.BODY_LIMIT, extended: true }));
 app.use(cookieParser());
+app.use(ApiResponse.enhance());
 
 // routers
 app.use("/api", indexRouter);
