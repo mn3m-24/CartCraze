@@ -11,7 +11,7 @@ declare global {
       };
     }
     interface Response {
-      ok<T>(data: T, message?: string, meta?: unknown): Response;
+      ok<T>(data: { [key: string]: T }, message?: string, meta?: unknown): Response;
       created<T>(data: T, message?: string): Response;
       noContent(): Response;
       paginated<T>(
