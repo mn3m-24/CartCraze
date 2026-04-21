@@ -16,9 +16,7 @@
             {
               "listen": "test",
               "script": {
-                "exec": [
-                  ""
-                ],
+                "exec": [""],
                 "type": "text/javascript",
                 "packages": {},
                 "requests": {}
@@ -42,14 +40,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/auth/register",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "register"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "auth", "register"]
             }
           },
           "response": []
@@ -87,14 +79,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/auth/login",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "login"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "auth", "login"]
             }
           },
           "response": []
@@ -123,14 +109,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/auth/refresh",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "refresh"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "auth", "refresh"]
             }
           },
           "response": []
@@ -145,14 +125,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/auth/logout",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "logout"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "auth", "logout"]
             }
           },
           "response": []
@@ -179,14 +153,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/users/",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                ""
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "users", ""]
             }
           },
           "response": []
@@ -208,14 +176,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/users/68d93332f0d9d7008f53fd68",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "68d93332f0d9d7008f53fd68"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "users", "68d93332f0d9d7008f53fd68"]
             }
           },
           "response": []
@@ -237,14 +199,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/users/68d93332f0d9d7008f53fd68",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "68d93332f0d9d7008f53fd68"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "users", "68d93332f0d9d7008f53fd68"]
             }
           },
           "response": []
@@ -266,14 +222,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/users/me",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "users", "me"]
             }
           },
           "response": []
@@ -295,14 +245,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/users/me",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "users", "me"]
             }
           },
           "response": []
@@ -324,14 +268,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/users/me",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "users", "me"]
             }
           },
           "response": []
@@ -358,13 +296,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/products",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "products"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "products"]
             }
           },
           "response": []
@@ -386,14 +319,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f65",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "68d7cf5c07eeb92a11ce5f65"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "products", "68d7cf5c07eeb92a11ce5f65"]
             }
           },
           "response": []
@@ -424,14 +351,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/products/",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                ""
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "products", ""]
             }
           },
           "response": []
@@ -462,14 +383,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f65",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "68d7cf5c07eeb92a11ce5f65"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "products", "68d7cf5c07eeb92a11ce5f65"]
             }
           },
           "response": []
@@ -491,14 +406,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f63",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "68d7cf5c07eeb92a11ce5f63"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "products", "68d7cf5c07eeb92a11ce5f63"]
             }
           },
           "response": []
@@ -525,14 +434,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/carts/",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "carts",
-                ""
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "carts", ""]
             }
           },
           "response": []
@@ -554,14 +457,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/carts/",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "carts",
-                ""
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "carts", ""]
             }
           },
           "response": []
@@ -592,14 +489,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/carts/items",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "carts",
-                "items"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "carts", "items"]
             }
           },
           "response": []
@@ -630,15 +521,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/carts/items/68d7cf5c07eeb92a11ce5f64",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "carts",
-                "items",
-                "68d7cf5c07eeb92a11ce5f64"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "carts", "items", "68d7cf5c07eeb92a11ce5f64"]
             }
           },
           "response": []
@@ -660,15 +544,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/carts/items/68d903cc124546d5d3145ea0",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "carts",
-                "items",
-                "68d903cc124546d5d3145ea0"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "carts", "items", "68d903cc124546d5d3145ea0"]
             }
           },
           "response": []
@@ -695,13 +572,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/categories?limit=0&sort=name",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "categories"
-              ],
+              "host": ["{{endPoint}}"],
+              "path": ["api", "categories"],
               "query": [
                 {
                   "key": "limit",
@@ -742,13 +614,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/categories",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "categories"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "categories"]
             }
           },
           "response": []
@@ -770,14 +637,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "categories",
-                "69016d22301a692cfc8a4cfd"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "categories", "69016d22301a692cfc8a4cfd"]
             }
           },
           "response": []
@@ -808,14 +669,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "categories",
-                "69016d22301a692cfc8a4cfd"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "categories", "69016d22301a692cfc8a4cfd"]
             }
           },
           "response": []
@@ -837,14 +692,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "categories",
-                "69016d22301a692cfc8a4cfd"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "categories", "69016d22301a692cfc8a4cfd"]
             }
           },
           "response": []
@@ -871,13 +720,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/orders",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "orders"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "orders"]
             }
           },
           "response": []
@@ -899,14 +743,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/orders/me?search=Mockville",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "me"
-              ],
+              "host": ["{{endPoint}}"],
+              "path": ["api", "orders", "me"],
               "query": [
                 {
                   "key": "search",
@@ -934,14 +772,8 @@
             "header": [],
             "url": {
               "raw": "{{endPoint}}/api/orders/690b1de9ae3cf36b1e18ea4f",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "690b1de9ae3cf36b1e18ea4f"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "orders", "690b1de9ae3cf36b1e18ea4f"]
             }
           },
           "response": []
@@ -972,14 +804,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/orders/",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                ""
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "orders", ""]
             }
           },
           "response": []
@@ -1010,14 +836,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/orders/690b23e3cea80cec1b3cd043",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "690b23e3cea80cec1b3cd043"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "orders", "690b23e3cea80cec1b3cd043"]
             }
           },
           "response": []
@@ -1048,15 +868,8 @@
             },
             "url": {
               "raw": "{{endPoint}}/api/orders/690b1de9ae3cf36b1e18ea4f/status",
-              "host": [
-                "{{endPoint}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "690b1de9ae3cf36b1e18ea4f",
-                "status"
-              ]
+              "host": ["{{endPoint}}"],
+              "path": ["api", "orders", "690b1de9ae3cf36b1e18ea4f", "status"]
             }
           },
           "response": []

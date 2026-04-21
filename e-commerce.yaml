@@ -1,712 +1,712 @@
 info:
   _collection_link: https://go.postman.co/collection/45786488-f0c28bf6-0d44-4221-a23c-d639e37f9dfb?source=collection_link
-  _exporter_id: '45786488'
+  _exporter_id: "45786488"
   _postman_id: f0c28bf6-0d44-4221-a23c-d639e37f9dfb
   name: e-commerece
   schema: https://schema.getpostman.com/json/collection/v2.1.0/collection.json
 item:
-- item:
-  - event:
-    - listen: test
-      script:
-        exec:
-        - ''
-        packages: {}
-        requests: {}
-        type: text/javascript
-    name: Register
-    request:
-      auth:
-        type: noauth
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: "{\n    \"email\": \"v@v.com\",\n    \"password\":\"123123123\"\n}"
-      header: []
-      method: POST
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - auth
-        - register
-        raw: '{{endPoint}}/api/auth/register'
-    response: []
-  - event:
-    - listen: test
-      script:
-        exec:
-        - let json = pm.response.json();
-        - pm.environment.set("accessToken", json.access);
-        packages: {}
-        requests: {}
-        type: text/javascript
-    name: Login
-    request:
-      auth:
-        type: noauth
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: "{\n    \"email\": \"n3n3@gmail.com\",\n    \"password\":\"123123123\"\
-          \n}"
-      header: []
-      method: POST
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - auth
-        - login
-        raw: '{{endPoint}}/api/auth/login'
-    response: []
-  - event:
-    - listen: test
-      script:
-        exec:
-        - let json = pm.response.json();
-        - pm.environment.set("accessToken", json.newAccess);
-        packages: {}
-        requests: {}
-        type: text/javascript
-    name: Refresh
-    request:
-      auth:
-        type: noauth
-      header: []
-      method: POST
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - auth
-        - refresh
-        raw: '{{endPoint}}/api/auth/refresh'
-    response: []
-  - name: Logout
-    request:
-      auth:
-        type: noauth
-      header: []
-      method: POST
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - auth
-        - logout
-        raw: '{{endPoint}}/api/auth/logout'
-    response: []
-  name: auth
-- item:
-  - name: GET /api/users
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - users
-        - ''
-        raw: '{{endPoint}}/api/users/'
-    response: []
-  - name: GET /api/users/:id
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - users
-        - 68d93332f0d9d7008f53fd68
-        raw: '{{endPoint}}/api/users/68d93332f0d9d7008f53fd68'
-    response: []
-  - name: DELETE /api/users/:id
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: DELETE
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - users
-        - 68d93332f0d9d7008f53fd68
-        raw: '{{endPoint}}/api/users/68d93332f0d9d7008f53fd68'
-    response: []
-  - name: GET /api/users/me
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - users
-        - me
-        raw: '{{endPoint}}/api/users/me'
-    response: []
-  - name: PATCH /api/users/me
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: PATCH
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - users
-        - me
-        raw: '{{endPoint}}/api/users/me'
-    response: []
-  - name: DELETE /api/users/me
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: DELETE
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - users
-        - me
-        raw: '{{endPoint}}/api/users/me'
-    response: []
-  name: users
-- item:
-  - name: GET /api/products
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - products
-        raw: '{{endPoint}}/api/products'
-    response: []
-  - name: GET /api/products/:id
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - products
-        - 68d7cf5c07eeb92a11ce5f65
-        raw: '{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f65'
-    response: []
-  - name: POST /api/products
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: '{
+  - item:
+      - event:
+          - listen: test
+            script:
+              exec:
+                - ""
+              packages: {}
+              requests: {}
+              type: text/javascript
+        name: Register
+        request:
+          auth:
+            type: noauth
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: "{\n    \"email\": \"v@v.com\",\n    \"password\":\"123123123\"\n}"
+          header: []
+          method: POST
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - auth
+              - register
+            raw: "{{endPoint}}/api/auth/register"
+        response: []
+      - event:
+          - listen: test
+            script:
+              exec:
+                - let json = pm.response.json();
+                - pm.environment.set("accessToken", json.access);
+              packages: {}
+              requests: {}
+              type: text/javascript
+        name: Login
+        request:
+          auth:
+            type: noauth
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: "{\n    \"email\": \"n3n3@gmail.com\",\n    \"password\":\"123123123\"\
+              \n}"
+          header: []
+          method: POST
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - auth
+              - login
+            raw: "{{endPoint}}/api/auth/login"
+        response: []
+      - event:
+          - listen: test
+            script:
+              exec:
+                - let json = pm.response.json();
+                - pm.environment.set("accessToken", json.newAccess);
+              packages: {}
+              requests: {}
+              type: text/javascript
+        name: Refresh
+        request:
+          auth:
+            type: noauth
+          header: []
+          method: POST
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - auth
+              - refresh
+            raw: "{{endPoint}}/api/auth/refresh"
+        response: []
+      - name: Logout
+        request:
+          auth:
+            type: noauth
+          header: []
+          method: POST
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - auth
+              - logout
+            raw: "{{endPoint}}/api/auth/logout"
+        response: []
+    name: auth
+  - item:
+      - name: GET /api/users
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - users
+              - ""
+            raw: "{{endPoint}}/api/users/"
+        response: []
+      - name: GET /api/users/:id
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - users
+              - 68d93332f0d9d7008f53fd68
+            raw: "{{endPoint}}/api/users/68d93332f0d9d7008f53fd68"
+        response: []
+      - name: DELETE /api/users/:id
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: DELETE
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - users
+              - 68d93332f0d9d7008f53fd68
+            raw: "{{endPoint}}/api/users/68d93332f0d9d7008f53fd68"
+        response: []
+      - name: GET /api/users/me
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - users
+              - me
+            raw: "{{endPoint}}/api/users/me"
+        response: []
+      - name: PATCH /api/users/me
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: PATCH
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - users
+              - me
+            raw: "{{endPoint}}/api/users/me"
+        response: []
+      - name: DELETE /api/users/me
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: DELETE
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - users
+              - me
+            raw: "{{endPoint}}/api/users/me"
+        response: []
+    name: users
+  - item:
+      - name: GET /api/products
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - products
+            raw: "{{endPoint}}/api/products"
+        response: []
+      - name: GET /api/products/:id
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - products
+              - 68d7cf5c07eeb92a11ce5f65
+            raw: "{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f65"
+        response: []
+      - name: POST /api/products
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: '{
 
-          "name": "Curved Gaming Monitor",
+              "name": "Curved Gaming Monitor",
 
-          "price": 449.99,
+              "price": 449.99,
 
-          "category": "68d7b14207eeb92a11ce5f51"
+              "category": "68d7b14207eeb92a11ce5f51"
 
-          }'
-      header: []
-      method: POST
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - products
-        - ''
-        raw: '{{endPoint}}/api/products/'
-    response: []
-  - name: PATCH /api/products/:id
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: "{\n    \"stock\": 10\n}"
-      header: []
-      method: PATCH
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - products
-        - 68d7cf5c07eeb92a11ce5f65
-        raw: '{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f65'
-    response: []
-  - name: DELETE /api/products/:id
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: DELETE
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - products
-        - 68d7cf5c07eeb92a11ce5f63
-        raw: '{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f63'
-    response: []
-  name: products
-- item:
-  - name: GET /api/carts/
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - carts
-        - ''
-        raw: '{{endPoint}}/api/carts/'
-    response: []
-  - name: DELETE /api/carts/
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: DELETE
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - carts
-        - ''
-        raw: '{{endPoint}}/api/carts/'
-    response: []
-  - name: POST /api/carts/items
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: "{\n    \"productId\": \"68d7cf5c07eeb92a11ce5f65\",\n    \"quantity\"\
-          :2\n}"
-      header: []
-      method: POST
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - carts
-        - items
-        raw: '{{endPoint}}/api/carts/items'
-    response: []
-  - name: PATCH /api/carts/items/{productId}
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: "{\n    \"quantity\": 3\n}"
-      header: []
-      method: PATCH
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - carts
-        - items
-        - 68d7cf5c07eeb92a11ce5f64
-        raw: '{{endPoint}}/api/carts/items/68d7cf5c07eeb92a11ce5f64'
-    response: []
-  - name: DELETE /api/carts/items/{productId}
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: DELETE
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - carts
-        - items
-        - 68d903cc124546d5d3145ea0
-        raw: '{{endPoint}}/api/carts/items/68d903cc124546d5d3145ea0'
-    response: []
-  name: cart
-- item:
-  - name: GET /api/categories
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - categories
-        query:
-        - key: limit
-          value: '0'
-        - key: sort
-          value: name
-        raw: '{{endPoint}}/api/categories?limit=0&sort=name'
-    response: []
-  - name: POST /api/categories
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: '{
+              }'
+          header: []
+          method: POST
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - products
+              - ""
+            raw: "{{endPoint}}/api/products/"
+        response: []
+      - name: PATCH /api/products/:id
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: "{\n    \"stock\": 10\n}"
+          header: []
+          method: PATCH
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - products
+              - 68d7cf5c07eeb92a11ce5f65
+            raw: "{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f65"
+        response: []
+      - name: DELETE /api/products/:id
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: DELETE
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - products
+              - 68d7cf5c07eeb92a11ce5f63
+            raw: "{{endPoint}}/api/products/68d7cf5c07eeb92a11ce5f63"
+        response: []
+    name: products
+  - item:
+      - name: GET /api/carts/
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - carts
+              - ""
+            raw: "{{endPoint}}/api/carts/"
+        response: []
+      - name: DELETE /api/carts/
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: DELETE
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - carts
+              - ""
+            raw: "{{endPoint}}/api/carts/"
+        response: []
+      - name: POST /api/carts/items
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: "{\n    \"productId\": \"68d7cf5c07eeb92a11ce5f65\",\n    \"quantity\"\
+              :2\n}"
+          header: []
+          method: POST
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - carts
+              - items
+            raw: "{{endPoint}}/api/carts/items"
+        response: []
+      - name: PATCH /api/carts/items/{productId}
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: "{\n    \"quantity\": 3\n}"
+          header: []
+          method: PATCH
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - carts
+              - items
+              - 68d7cf5c07eeb92a11ce5f64
+            raw: "{{endPoint}}/api/carts/items/68d7cf5c07eeb92a11ce5f64"
+        response: []
+      - name: DELETE /api/carts/items/{productId}
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: DELETE
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - carts
+              - items
+              - 68d903cc124546d5d3145ea0
+            raw: "{{endPoint}}/api/carts/items/68d903cc124546d5d3145ea0"
+        response: []
+    name: cart
+  - item:
+      - name: GET /api/categories
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - categories
+            query:
+              - key: limit
+                value: "0"
+              - key: sort
+                value: name
+            raw: "{{endPoint}}/api/categories?limit=0&sort=name"
+        response: []
+      - name: POST /api/categories
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: '{
 
-          "name": "Gadgets",
+              "name": "Gadgets",
 
-          "description": "Smartphones, laptops, wearables, and accessories."
+              "description": "Smartphones, laptops, wearables, and accessories."
 
-          }'
-      header: []
-      method: POST
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - categories
-        raw: '{{endPoint}}/api/categories'
-    response: []
-  - name: GET /api/categories/{id}
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - categories
-        - 69016d22301a692cfc8a4cfd
-        raw: '{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd'
-    response: []
-  - name: PUT /api/categories/{id}
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: '{
+              }'
+          header: []
+          method: POST
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - categories
+            raw: "{{endPoint}}/api/categories"
+        response: []
+      - name: GET /api/categories/{id}
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - categories
+              - 69016d22301a692cfc8a4cfd
+            raw: "{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd"
+        response: []
+      - name: PUT /api/categories/{id}
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: '{
 
-          "name": "gg&hh"
+              "name": "gg&hh"
 
-          }'
-      header: []
-      method: PUT
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - categories
-        - 69016d22301a692cfc8a4cfd
-        raw: '{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd'
-    response: []
-  - name: DELETE /api/categories/{id}
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: DELETE
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - categories
-        - 69016d22301a692cfc8a4cfd
-        raw: '{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd'
-    response: []
-  name: categories
-- item:
-  - name: GET /api/orders
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - orders
-        raw: '{{endPoint}}/api/orders'
-    response: []
-  - name: GET /api/orders/me
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - orders
-        - me
-        query:
-        - key: search
-          value: Mockville
-        raw: '{{endPoint}}/api/orders/me?search=Mockville'
-    response: []
-  - name: GET /api/orders/{id}
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      header: []
-      method: GET
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - orders
-        - 690b1de9ae3cf36b1e18ea4f
-        raw: '{{endPoint}}/api/orders/690b1de9ae3cf36b1e18ea4f'
-    response: []
-  - name: POST /api/orders/
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: "{\n    \"shippingAddress\": \"123 Fake Street, Mockville, CA 90210,\
-          \ USA\"\n}"
-      header: []
-      method: POST
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - orders
-        - ''
-        raw: '{{endPoint}}/api/orders/'
-    response: []
-  - name: PATCH /api/orders/{id}
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: ''
-      header: []
-      method: PATCH
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - orders
-        - 690b23e3cea80cec1b3cd043
-        raw: '{{endPoint}}/api/orders/690b23e3cea80cec1b3cd043'
-    response: []
-  - name: PATCH /api/orders/{id}/status
-    request:
-      auth:
-        bearer:
-        - key: token
-          type: string
-          value: '{{accessToken}}'
-        type: bearer
-      body:
-        mode: raw
-        options:
-          raw:
-            language: json
-        raw: "{\n    \"status\":\"paid\"\n}"
-      header: []
-      method: PATCH
-      url:
-        host:
-        - '{{endPoint}}'
-        path:
-        - api
-        - orders
-        - 690b1de9ae3cf36b1e18ea4f
-        - status
-        raw: '{{endPoint}}/api/orders/690b1de9ae3cf36b1e18ea4f/status'
-    response: []
-  name: orders
+              }'
+          header: []
+          method: PUT
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - categories
+              - 69016d22301a692cfc8a4cfd
+            raw: "{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd"
+        response: []
+      - name: DELETE /api/categories/{id}
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: DELETE
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - categories
+              - 69016d22301a692cfc8a4cfd
+            raw: "{{endPoint}}/api/categories/69016d22301a692cfc8a4cfd"
+        response: []
+    name: categories
+  - item:
+      - name: GET /api/orders
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - orders
+            raw: "{{endPoint}}/api/orders"
+        response: []
+      - name: GET /api/orders/me
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - orders
+              - me
+            query:
+              - key: search
+                value: Mockville
+            raw: "{{endPoint}}/api/orders/me?search=Mockville"
+        response: []
+      - name: GET /api/orders/{id}
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          header: []
+          method: GET
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - orders
+              - 690b1de9ae3cf36b1e18ea4f
+            raw: "{{endPoint}}/api/orders/690b1de9ae3cf36b1e18ea4f"
+        response: []
+      - name: POST /api/orders/
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: "{\n    \"shippingAddress\": \"123 Fake Street, Mockville, CA 90210,\
+              \ USA\"\n}"
+          header: []
+          method: POST
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - orders
+              - ""
+            raw: "{{endPoint}}/api/orders/"
+        response: []
+      - name: PATCH /api/orders/{id}
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: ""
+          header: []
+          method: PATCH
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - orders
+              - 690b23e3cea80cec1b3cd043
+            raw: "{{endPoint}}/api/orders/690b23e3cea80cec1b3cd043"
+        response: []
+      - name: PATCH /api/orders/{id}/status
+        request:
+          auth:
+            bearer:
+              - key: token
+                type: string
+                value: "{{accessToken}}"
+            type: bearer
+          body:
+            mode: raw
+            options:
+              raw:
+                language: json
+            raw: "{\n    \"status\":\"paid\"\n}"
+          header: []
+          method: PATCH
+          url:
+            host:
+              - "{{endPoint}}"
+            path:
+              - api
+              - orders
+              - 690b1de9ae3cf36b1e18ea4f
+              - status
+            raw: "{{endPoint}}/api/orders/690b1de9ae3cf36b1e18ea4f/status"
+        response: []
+    name: orders

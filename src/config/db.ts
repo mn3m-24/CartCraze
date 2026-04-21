@@ -1,4 +1,4 @@
-import  mongoose from "mongoose";
+import mongoose from "mongoose";
 import logger from "../utils/logger.js";
 
 const { connect, connection } = mongoose;
@@ -17,14 +17,13 @@ export default async function connectToDb(uri: string) {
 
 export async function isDBHealthy(): Promise<boolean> {
   try {
-    if (mongoose.connection.readyState !== 1) return false;
+    if (connection.readyState !== WebSocket.OPEN) return false;
 
-    const result = await mongoose.connection.db?.admin().ping();
+    const result = await connection.db?.admin().ping();
     if (!result) return false;
     return true;
-  }
-  catch (err: any) {
-    logger.error(`DB health check failed: ${err.message}`);
+  } catch (err) {
+    logger.error(`DB health check failed: ${(err as Error).message}`);
     return false;
   }
 }
