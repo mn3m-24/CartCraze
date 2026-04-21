@@ -15,8 +15,17 @@ export default defineConfig([
       parserOptions: { projectService: true },
     },
     rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+        },
+      ],
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-misused-promises": "error",
+      "@typescript-eslint/no-unsafe-enum-comparison": "off",
     },
   },
   eslintConfigPrettier, // must be last to override other styles rules

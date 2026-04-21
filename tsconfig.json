@@ -35,7 +35,7 @@
     "skipLibCheck": true,
 
     "paths": {
-      "#/*": ["./src/*"] // Tells TS to look here for dev/typechecking
+      "#/*.js": ["./src/*.ts"] // Tells TS to look here for dev/typechecking
     }
   },
   "include": ["src/**/*.ts", "src/**/*.json"],

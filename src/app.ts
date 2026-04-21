@@ -15,7 +15,6 @@ const app: express.Express = express();
 // helmet security headers, cors response headers
 app.use(helmet());
 app.use(cors());
-// middleware
 app.use(requestId); // requestId injection
 app.use(rateLimiter); // rate limiting (commenting it for development)
 app.use(pinoHttp({ logger }));

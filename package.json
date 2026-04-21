@@ -12,7 +12,7 @@
     "dev:debug": "tsx watch --inspect src/server.ts",
     "clean": "rm -rf tsconfig.tsbuildinfo dist/ ",
     "build": "pnpm run clean && tsc",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && rm -rf tsconfig.tsbuildinfo",
     "start": "node --enable-source-maps dist/server.js",
     "start:prod": "NODE_ENV=production node --enable-source-maps dist/server.js",
     "lint": "eslint . --ignore-pattern .gitignore",
